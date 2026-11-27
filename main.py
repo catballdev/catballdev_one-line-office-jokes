@@ -7,8 +7,13 @@ defaulting to /output if not set.
 """
 import os
 
+from pathlib import Path
+
+# Get the directory where this script is located
+script_dir = Path(__file__).resolve().parent
+
 # Read the joke from line.txt (UTF-8 encoded)
-with open('line.txt', 'r', encoding='utf-8') as f:
+with open(script_dir / 'line.txt', 'r', encoding='utf-8') as f:
     content = f.read()
 
 # Determine output directory from environment variable
